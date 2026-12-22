@@ -1,105 +1,294 @@
+:root {
+    --bg: #ffffff;
+    --text: #2b2d33;
+    --strong: #14171c;
+    --muted: #63666f;
+    --rule: #dcdee3;
+    --link: #0b3a9e;
+    --on-link: #ffffff;
+    --mono: 'PT Mono', ui-monospace, Menlo, Consolas, monospace;
+    --sans: 'PT Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        --bg: #14171c;
+        --text: #cdd0d7;
+        --strong: #f3f4f6;
+        --muted: #989ca7;
+        --rule: #30343d;
+        --link: #9dbbff;
+        --on-link: #14171c;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    padding: 0;
-
-    /* background-image: url("../imgaes/bg.png");
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-position: right; */
-    font-family: 'PT Mono', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font: 1.0625rem/1.6 var(--sans);
+    -webkit-text-size-adjust: 100%;
 }
 
-.main-content {
-    padding: 75px;
-    margin: auto;
+main,
+footer {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
 }
 
-.main-content>.row {
-    margin-bottom: 55px;
-}
-
-.main-content>.row:first-child {
-    margin-bottom: 80px;
-}
-
-.socials-list {
-    margin: 50px 0 0;
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+    margin: 0;
     padding: 0;
 }
 
-.socials-item {
-    display: inline-block;
+h1,
+h3,
+strong,
+dt {
+    color: var(--strong);
+}
+
+a {
+    color: var(--link);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+}
+
+/* Header */
+.intro {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 5rem 0 4rem;
+}
+
+.intro img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.25rem;
+}
+
+h1 {
+    font: 400 clamp(1.9rem, 6vw, 2.75rem)/1.15 var(--mono);
+    letter-spacing: -0.03em;
+}
+
+.role {
+    margin-top: 0.5rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    align-items: center;
     list-style: none;
-    margin-right: 20px;
 }
 
-.socials-link {
-    color: #787a82;
+.intro .links {
+    margin-top: 1.5rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    background: var(--link);
+    color: var(--on-link);
     text-decoration: none;
 }
 
-.section-title {
-    color: #787a82;
-    font-size: 25px;
+.button:hover {
+    text-decoration: underline;
+}
+
+/* Sections: label on the left, content on the right */
+section {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1rem 2.5rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--rule);
+}
+
+h2 {
+    color: var(--muted);
+    font: 400 1.125rem/1.5 var(--mono);
+}
+
+.content > * + * {
+    margin-top: 1rem;
+}
+
+.summary {
+    font-size: 1.1875rem;
+}
+
+.content > .entry + .entry {
+    margin-top: 2.5rem;
+}
+
+.entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 1.5rem;
+}
+
+h3 {
+    font-size: 1.1875rem;
+    line-height: 1.4;
+}
+
+.kind {
+    color: var(--muted);
     font-weight: 400;
-    margin: 0 0 30px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-align: center;
 }
 
-.section-right {
-    flex: 1 1;
-    max-width: 700px;
+.dates {
+    color: var(--muted);
+    font: 0.9375rem/1.6 var(--mono);
+    white-space: nowrap;
 }
 
-.section-right p {
-    color: #3b3942;
-    font-size: 18px;
-    line-height: 1.5;
-    margin: 0 0 15px;
+.entry ul {
+    margin-top: 0.75rem;
+    padding-left: 1.125rem;
 }
 
-.section-right p:last-child {
-    margin-bottom: 0;
+.entry li + li {
+    margin-top: 0.5rem;
 }
 
-.section-sub-title {
-    color: #32404b;
-    display: inline-block;
-    font-size: 20px;
+.entry li::marker {
+    color: var(--muted);
+}
+
+.skills > div {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0 1.5rem;
+}
+
+.skills > div + div {
+    margin-top: 0.75rem;
+}
+
+dt {
     font-weight: 700;
-    margin-top: 10px;
-    margin-bottom: 10px;
 }
 
+footer {
+    padding-bottom: 4rem;
+}
 
+footer .links {
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+}
 
-
-/* // Small devices (landscape phones, 576px and up) */
-/* @media (min-width: 576px) {
-    main-content {
-        padding: 20px;
+@media (max-width: 47.99rem) {
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2.5rem 0;
     }
-} */
-@media (max-width: 978px) {
-    .main-content {
-        padding: 20px;
-        width: 95%;
+
+    .intro img {
+        width: 8rem;
+    }
+
+    section,
+    .skills > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    section {
+        padding: 2rem 0;
     }
 }
 
-/* // Extra large devices (large desktops, 1200px and up) */
-/* @media (min-width: 1200px) {
-    div.main-content.col-sm-12 {
-        padding: 75px !important;
+@media print {
+    @page {
+        margin: 15mm;
     }
-} */
 
-/* // Large devices (desktops, 992px and up) */
-/* @media (min-width: 992px) {
-    div.main-content.col-sm-12 {
-        padding: 75px !important;
-        text-align: left !important;
+    body {
+        font-size: 10pt;
+        line-height: 1.4;
     }
-} */
+
+    main {
+        max-width: none;
+        padding: 0;
+    }
+
+    .intro {
+        grid-template-columns: 6rem 1fr;
+        padding: 0 0 1.25rem;
+    }
+
+    .intro .links {
+        margin-top: 0.75rem;
+    }
+
+    section {
+        grid-template-columns: 6.5rem minmax(0, 1fr);
+        gap: 1.5rem;
+        padding: 0.9rem 0;
+    }
+
+    h2,
+    h3,
+    .summary {
+        font-size: 1.1em;
+    }
+
+    .content > .entry + .entry {
+        margin-top: 1.25rem;
+    }
+
+    .entry-head {
+        break-after: avoid;
+    }
+
+    li,
+    .skills > div {
+        break-inside: avoid;
+    }
+
+    .dates {
+        font-size: 0.95em;
+    }
+
+    footer,
+    .links li:has(.button) {
+        display: none;
+    }
+}
