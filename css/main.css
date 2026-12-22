@@ -208,11 +208,33 @@ h3 {
 }
 
 .skills > div + div {
-    margin-top: 0.75rem;
+    margin-top: 1.25rem;
 }
 
 dt {
     font-weight: 700;
+}
+
+.logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    list-style: none;
+}
+
+.logos li,
+.with-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo {
+    display: block;
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
 }
 
 @media (max-width: 47.99rem) {
@@ -233,6 +255,10 @@ dt {
 
     section {
         padding: 2rem 0;
+    }
+
+    dt {
+        margin-bottom: 0.5rem;
     }
 }
 
@@ -283,6 +309,19 @@ dt {
     li,
     .skills > div {
         break-inside: avoid;
+    }
+
+    .logo {
+        width: 1.2em;
+        height: 1.2em;
+    }
+
+    .logos {
+        gap: 0.3rem 1rem;
+    }
+
+    .skills > div + div {
+        margin-top: 0.6rem;
     }
 
     .dates {
