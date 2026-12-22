@@ -114,6 +114,14 @@ h1 {
     margin-top: 1.5rem;
 }
 
+.icon {
+    width: 1em;
+    height: 1em;
+    margin-right: 0.45em;
+    fill: currentColor;
+    vertical-align: -0.125em;
+}
+
 .button {
     display: inline-block;
     padding: 0.5rem 1rem;
