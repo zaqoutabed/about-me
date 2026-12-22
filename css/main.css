@@ -36,11 +36,10 @@ body {
     -webkit-text-size-adjust: 100%;
 }
 
-main,
-footer {
+main {
     max-width: 60rem;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 1.5rem 2rem;
 }
 
 h1,
@@ -105,7 +104,7 @@ h1 {
 .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
+    gap: 0.75rem 1.2rem;
     align-items: center;
     list-style: none;
 }
@@ -212,15 +211,6 @@ dt {
     font-weight: 700;
 }
 
-footer {
-    padding-bottom: 4rem;
-}
-
-footer .links {
-    padding-top: 2rem;
-    border-top: 1px solid var(--rule);
-}
-
 @media (max-width: 47.99rem) {
     .intro {
         grid-template-columns: 1fr;
@@ -295,7 +285,6 @@ footer .links {
         font-size: 0.95em;
     }
 
-    footer,
     .links li:has(.button) {
         display: none;
     }
